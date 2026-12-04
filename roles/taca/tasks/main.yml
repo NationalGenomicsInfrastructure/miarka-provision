@@ -11,11 +11,13 @@
   pip:
     requirements: "{{ taca_ngi_dest }}/requirements.txt"
     executable: "{{ ngi_pipeline_venv }}/bin/pip"
+    extra_args: "-c {{ ngi_venv_pip_constraints }}"
 
 - name: Install TACA-ngi-pipeline
   pip:
     name: file:{{ taca_ngi_dest }}
     executable: "{{ ngi_pipeline_venv }}/bin/pip"
+    extra_args: "-c {{ ngi_venv_pip_constraints }}"
 
 - name: Create TACA delivery configs directory
   file:

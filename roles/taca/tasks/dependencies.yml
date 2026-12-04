@@ -11,11 +11,13 @@
   pip:
     requirements: "{{ flowcell_parser_dest }}/requirements.txt"
     executable: "{{ ngi_pipeline_venv }}/bin/pip"
+    extra_args: "-c {{ ngi_venv_pip_constraints }}"
 
 - name: Install flowcell_parser
   pip:
     name: file:{{ flowcell_parser_dest }}
     executable: "{{ ngi_pipeline_venv }}/bin/pip"
+    extra_args: "-c {{ ngi_venv_pip_constraints }}"
 
 - name: Fetch TACA from GitHub
   git:
@@ -28,11 +30,13 @@
   pip:
     requirements: "{{ taca_dest }}/requirements.txt"
     executable: "{{ ngi_pipeline_venv }}/bin/pip"
+    extra_args: "-c {{ ngi_venv_pip_constraints }}"
 
 - name: Install TACA
   pip:
     name: file:{{ taca_dest }}
     executable: "{{ ngi_pipeline_venv }}/bin/pip"
+    extra_args: "-c {{ ngi_venv_pip_constraints }}"
 
 - block:
 

@@ -13,6 +13,7 @@
   pip:
     name: "file:{{ ngi_reports_dest }}"
     executable: "{{ ngi_pipeline_venv }}/bin/pip"
+    extra_args: "-c {{ ngi_venv_pip_constraints }}"
     editable: yes
 
 - name: Create ngi_reports conf file

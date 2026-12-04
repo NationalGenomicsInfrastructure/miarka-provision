@@ -7,15 +7,13 @@
     force: yes
 
 #Remember to use --upgrade flag if using commit-id
-# boto3 is pinned to a modern release because otherwise pip keeps the already
-# installed python-dateutil>=3 (incompatible with botocore>=1) and backtracks to
-# boto3 0.0.3, which pins six==1.7.3 and breaks TACA (six>=1.16).
+# boto3/python-dateutil/six are pinned via ngi_venv_pip_constraints, see
+# files/ngi_venv_constraints.txt.
 - name: Install MultiQC
   pip:
-    name:
-      - file:{{ multiqc_dest }}
-      - boto3>=1.26
+    name: file:{{ multiqc_dest }}
     executable: "{{ ngi_pipeline_venv }}/bin/pip"
+    extra_args: "-c {{ ngi_venv_pip_constraints }}"
 
 - name: Fetch MultiQC NGI plugin from GitHub
   git:
@@ -30,6 +28,7 @@
   pip:
     name: file:{{ multiqc_ngi_dest }}
     executable: "{{ ngi_pipeline_venv }}/bin/pip"
+    extra_args: "-c {{ ngi_venv_pip_constraints }}"
 
 - name: Deploy multiqc configs
   template:
