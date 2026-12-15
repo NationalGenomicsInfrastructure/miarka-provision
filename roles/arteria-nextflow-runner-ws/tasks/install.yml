@@ -2,7 +2,7 @@
 
 - name: create virtual python env for nextflow runner service
   shell: "conda create --name {{ arteria_service_name }} python=3.14"
-  args: 
+  args:
     creates: "{{ arteria_service_env_root }}"
 
 - name: install uv

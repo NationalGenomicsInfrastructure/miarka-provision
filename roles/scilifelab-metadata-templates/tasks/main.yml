@@ -10,6 +10,7 @@
   pip:
     name: "scilifelab-metadata-templates[genomics] @ file://{{ metadata_templates_dest }}"
     executable: "{{ ngi_pipeline_venv }}/bin/pip"
+    extra_args: "-c {{ ngi_venv_pip_constraints }}"
 
 
 - name: Store scilifelab-metadata-templates version and hash in deployment
