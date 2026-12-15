@@ -30,4 +30,3 @@
     PATH: "{{ tools_path.PATH }}"
   args:
     chdir: "{{ nf_version_dest }}"
-
