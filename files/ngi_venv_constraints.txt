@@ -1,0 +1,10 @@
+# pip constraints applied to every pip install into the NGI conda env.
+#
+# ibmcloudant>=0.11.13 pins ibm_cloud_sdk_core>=3.28.1, which requires
+# python-dateutil>=3. botocore (via boto3, a MultiQC dependency) requires
+# python-dateutil<3. Without these constraints pip resolves the conflict by
+# backtracking boto3 to 0.0.3, which pins six==1.7.3. That old six does not
+# work on Python 3.14 ("No module named 'six.moves'") and breaks TACA.
+python-dateutil<3
+boto3>=1.26
+six>=1.16

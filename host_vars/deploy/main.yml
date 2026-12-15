@@ -40,6 +40,7 @@ ngi_softlinks: "{{ ngi_pipeline_workdir }}/softlinks"
 
 NGI_venv_name: "NGI"
 ngi_pipeline_venv: "{{ anaconda_path }}/envs/{{ NGI_venv_name }}"
+ngi_venv_pip_constraints: "{{ playbook_dir }}/files/ngi_venv_constraints.txt"
 
 ngi_pipeline_conf: "{{ root_path }}/conf/"
 ngi_resources: "{{ root_path }}/resources/"
