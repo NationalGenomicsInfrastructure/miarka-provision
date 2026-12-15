@@ -3,6 +3,7 @@
   pip:
     name: "couchdb"
     executable: "{{ ngi_pipeline_venv }}/bin/pip"
+    extra_args: "-c {{ ngi_venv_pip_constraints }}"
 
 - name: Fetch mdx_outline from GitHub
   git:
@@ -15,3 +16,4 @@
   pip:
     name: "file:{{ ngi_mdx_outline_dest }}"
     executable: "{{ ngi_pipeline_venv }}/bin/pip"
+    extra_args: "-c {{ ngi_venv_pip_constraints }}"

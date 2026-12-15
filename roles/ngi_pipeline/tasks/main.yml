@@ -19,11 +19,13 @@
   pip:
     requirements: "{{ ngi_pipeline_dest }}/requirements.txt"
     executable: "{{ ngi_pipeline_venv }}/bin/pip"
+    extra_args: "-c {{ ngi_venv_pip_constraints }}"
 
 - name: Install ngi_pipeline
   pip:
     name: "file:{{ ngi_pipeline_dest }}"
     executable: "{{ ngi_pipeline_venv }}/bin/pip"
+    extra_args: "-c {{ ngi_venv_pip_constraints }}"
 
 - name: Store ngi_pipeline version in deployment
   lineinfile:
